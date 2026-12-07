@@ -17,12 +17,26 @@
     {/if}
   </div>
 
-  <div class="vision-mission">
-    <div>
+  <div class="vision-mission" id="vision-mission">
+    <div class="vision">
+      <svg class="citrus-print" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <circle cx="120" cy="120" r="109" fill="none" stroke="currentColor" stroke-width="2" />
+        <circle cx="120" cy="120" r="101" fill="none" stroke="currentColor" stroke-width="1" />
+        <g fill="currentColor">
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" />
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" transform="rotate(45 120 120)" />
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" transform="rotate(90 120 120)" />
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" transform="rotate(135 120 120)" />
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" transform="rotate(180 120 120)" />
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" transform="rotate(225 120 120)" />
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" transform="rotate(270 120 120)" />
+          <path d="M126 109V34A86 86 0 0 1 176.5 55.2Z" transform="rotate(315 120 120)" />
+        </g>
+      </svg>
       <h3>Our Vision</h3>
       <p>To become a trusted home fragrance brand that delivers high-quality scents, creating comfortable, fresh, and delightful atmospheres in every space.</p>
     </div>
-    <div>
+    <div class="mission">
       <h3>Our Mission</h3>
       <ol>
         <li>To offer high-quality home fragrance products with distinctive and memorable scents.</li>
@@ -46,21 +60,77 @@
   .vision-mission {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    padding-block: clamp(1.75rem, 3.5vw, 3rem);
-    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
-    background: var(--cream);
-    border-top: 1px solid var(--rule);
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    align-items: stretch;
+    color: var(--ink);
+    border: 1px solid #d7c2a5;
   }
-  .vision-mission h3 { margin-bottom: .85rem; color: var(--olive); font-size: clamp(2.1rem, 3.6vw, 3.5rem); }
-  .vision-mission p, .vision-mission ol { margin: 0; }
-  .vision-mission ol { padding-inline-start: 1.4em; }
-  .vision-mission li + li { margin-top: .5rem; }
-  .vision-mission li::marker { color: var(--olive); font-weight: 700; }
+  .vision, .mission { padding: clamp(1.45rem, 4vw, 3.7rem); }
+  .vision {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-block-size: 25rem;
+    overflow: hidden;
+    background: #f2d091;
+    padding-block-end: clamp(8.5rem, 16vw, 13rem);
+  }
+  .citrus-print {
+    position: absolute;
+    z-index: -1;
+    inline-size: clamp(11rem, 23vw, 20rem);
+    inset-inline-end: clamp(-3.75rem, -3vw, -1rem);
+    inset-block-end: clamp(-5.25rem, -5vw, -2.75rem);
+    color: #a34e27;
+    opacity: .40;
+    transform: rotate(-16deg);
+    pointer-events: none;
+  }
+  .mission { background: #fcf4e4; }
+  .vision-mission h3 {
+    color: var(--olive);
+    font-size: clamp(2.6rem, 5vw, 5rem);
+    margin-block-end: clamp(.85rem, 2vw, 1.55rem);
+    text-wrap: balance;
+  }
+  .vision p {
+    max-inline-size: 25ch;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 2.45vw, 2.35rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+  .mission ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+  }
+  .mission li {
+    display: list-item;
+    margin-inline-start: 1.55rem;
+    padding-inline-start: .35rem;
+    padding-block: .78rem;
+    border-block-start: 1px solid #dfcdb0;
+    line-height: 1.55;
+  }
+  .mission li::marker {
+    color: #8b482a;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .mission li:nth-child(even)::marker { color: #4e5834; }
+  .mission li:last-child { padding-block-end: 0; }
+  @media (max-width: 760px) {
+    .vision-mission { grid-template-columns: minmax(0, 1fr); }
+    .vision { min-block-size: 0; }
+    .citrus-print { inset-inline-end: -1.55rem; inset-block-end: -4.4rem; }
+  }
   @media (max-width: 700px) {
     .company { grid-template-columns: 1fr; gap: 1.7rem; }
     figure { order: 2; }
-    .vision-mission { order: 3; grid-template-columns: 1fr; gap: 1.5rem; }
+    .vision-mission { order: 3; }
   }
 </style>
