@@ -80,9 +80,9 @@
   .citrus-print {
     position: absolute;
     z-index: -1;
-    inline-size: clamp(11rem, 23vw, 20rem);
+    inline-size: clamp(11rem, 21vw, 18rem);
     inset-inline-end: clamp(-3.75rem, -3vw, -1rem);
-    inset-block-end: clamp(-5.25rem, -5vw, -2.75rem);
+    inset-block-end: clamp(-5.75rem, -5.7vw, -3rem);
     color: #a34e27;
     opacity: .40;
     transform: rotate(-16deg);
