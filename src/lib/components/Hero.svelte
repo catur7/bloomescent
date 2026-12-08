@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ArrowUpRight, Flower2, Leaf, Wind } from '@lucide/svelte';
-  import { SHOPEE_URL, whatsappLink } from '#lib/storefront.ts';
+  import { whatsappLink } from '#lib/storefront.ts';
 </script>
 
 <section id="home" class="hero" aria-labelledby="hero-title">
@@ -17,7 +17,6 @@
           <a class="button primary" href="/products">View products <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a class="button outline" href={whatsappLink()} target="_blank" rel="noopener noreferrer">Order on WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
-        <a class="text-link shopee-link" href={SHOPEE_URL} target="_blank" rel="noopener noreferrer">Or shop on Shopee <ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
     </div>
   </div>
@@ -42,7 +41,6 @@
   h1 em { color: var(--olive); }
   p { max-width: 30ch; margin: 1.65rem 0 1.65rem; font-size: clamp(.98rem, 1.2vw, 1.125rem); line-height: 1.65; }
   .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
-  .shopee-link { margin-top: .75rem; }
   .qualities { background: var(--olive); color: var(--paper); }
   .qualities ul { list-style: none; margin-block: 0; padding: .91rem 0; display: grid; grid-template-columns: repeat(3, 1fr); }
   li { display: flex; justify-content: center; align-items: center; gap: .65rem; min-height: 1.8rem; padding-inline: .4rem; text-align: center; font-size: .81rem; font-weight: 600; letter-spacing: .025em; }
