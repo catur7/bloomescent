@@ -4,7 +4,12 @@
   import PageMeta from '#lib/components/PageMeta.svelte';
 </script>
 
-<PageMeta title="Our Story | Bloomé Scent" description="Meet Bloomé Scent, a home fragrance brand from Semarang that gives leftover flowers and fruit peels a second life." />
+<PageMeta
+  title="Our Story | Bloomé Scent"
+  description="Meet Bloomé Scent, a home fragrance brand from Semarang that gives leftover flowers and fruit peels a second life."
+  image="/images/upcycling.webp"
+  imageAlt="A wax sachet decorated with dried citrus slices and flower petals"
+/>
 <Company standalone />
 
 <section class="process" aria-labelledby="process-title">

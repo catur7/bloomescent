@@ -4,7 +4,12 @@
   import { socialLinks, whatsappLink } from '#lib/storefront.ts';
 </script>
 
-<PageMeta title="Contact | Bloomé Scent" description="Get in touch with Bloomé Scent on WhatsApp for help choosing a wax sachet or to ask about an order." />
+<PageMeta
+  title="Contact | Bloomé Scent"
+  description="Get in touch with Bloomé Scent on WhatsApp for help choosing a wax sachet or to ask about an order."
+  image="/images/boxed-sachet.webp"
+  imageAlt="A Bloomé wax sachet with pink petals in an open kraft box"
+/>
 
 <section class="wrap contact" aria-labelledby="contact-title">
   <div>

@@ -6,7 +6,7 @@
 <section id="home" class="hero" aria-labelledby="hero-title">
   <div class="stage">
     <picture class="visual">
-      <source media="(max-width: 700px)" srcset="/images/hero-mobile.webp" />
+      <source media="(max-width: 700px)" srcset="/images/hero-mobile.webp" width="840" height="720" />
       <img src="/images/hero.webp" srcset="/images/hero-compact.webp 1000w, /images/hero.webp 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" alt="Three Bloomé wax sachets decorated with dried flowers and leaves on cream fabric" />
     </picture>
     <div class="wrap hero-inner">
@@ -43,7 +43,7 @@
   .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
   .qualities { background: var(--olive); color: var(--paper); }
   .qualities ul { list-style: none; margin-block: 0; padding: .91rem 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-  li { display: flex; justify-content: center; align-items: center; gap: .65rem; min-height: 1.8rem; text-align: center; font-size: .81rem; font-weight: 600; letter-spacing: .025em; }
+  li { display: flex; justify-content: center; align-items: center; gap: .65rem; min-height: 1.8rem; padding-inline: .4rem; text-align: center; font-size: .81rem; font-weight: 600; letter-spacing: .025em; }
   li + li { border-left: 1px solid #f7eddb45; }
   @media (max-width: 700px) {
     .stage { min-height: auto; display: flex; flex-direction: column; background: var(--paper); }
@@ -53,8 +53,8 @@
     .hero-inner { padding-block: 2.55rem 2.1rem; }
     h1 { font-size: clamp(4.3rem, 13vw, 6.1rem); }
     p { margin-block: 1.1rem 1.25rem; max-width: 35ch; }
-    .qualities ul { width: calc(100% - 1.25rem); padding-block: .65rem; }
-    li { font-size: .68rem; gap: .32rem; letter-spacing: 0; }
+    .qualities ul { width: calc(100% - 1.25rem); padding-block: .7rem; }
+    li { font-size: .72rem; gap: .35rem; letter-spacing: 0; padding-inline: .35rem; line-height: 1.25; }
     li :global(svg) { width: 14px; flex-shrink: 0; }
   }
   @media (prefers-reduced-motion: no-preference) {

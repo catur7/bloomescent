@@ -2,6 +2,7 @@
   import { ArrowUpRight, Plus } from '@lucide/svelte';
   import PageMeta from '#lib/components/PageMeta.svelte';
   import ProductInformation from '#lib/components/ProductInformation.svelte';
+  import { faqJsonLd } from '#lib/storefront.ts';
 
   const questions = [
     { question: 'Is a wax sachet the same as a wax melt?', answer: 'A Bloomé sachet is designed to release its scent at room temperature. Hang it by the cord or place it on a shelf, with no warmer needed.' },
@@ -10,7 +11,11 @@
   ];
 </script>
 
-<PageMeta title="How It Works | Bloomé Scent" description="Learn how to use a Bloomé wax sachet, what it’s made of, and where to hang or place it for a touch of fragrance." />
+<PageMeta
+  title="How It Works | Bloomé Scent"
+  description="Learn how to use a Bloomé wax sachet, what it’s made of, and where to hang or place it for a touch of fragrance."
+  jsonLd={faqJsonLd(questions)}
+/>
 <ProductInformation standalone />
 
 <section class="wrap faq" aria-labelledby="faq-title">

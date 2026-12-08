@@ -30,9 +30,13 @@
   nav a, .social a, .legal a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .83rem; text-decoration: none; }
   a:hover { text-decoration: underline; }
   .legal { border-top: 1px solid var(--footer-rule); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; }
+  .legal a { white-space: nowrap; }
   @media (max-width: 700px) {
     .site-map { grid-template-columns: 1fr auto; }
     .site-map > div:first-child { grid-column: 1 / -1; }
     nav { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .legal { flex-direction: column-reverse; align-items: flex-start; gap: .2rem; padding-block: .75rem 1.1rem; }
   }
 </style>
