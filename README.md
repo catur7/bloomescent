@@ -15,7 +15,7 @@ npm run check
 npm run build
 ```
 
-Untuk mengaktifkan chat langsung, salin `.env.example` ke `.env` dan isi `PUBLIC_WHATSAPP_NUMBER` dengan nomor internasional tanpa `+`, spasi, atau tanda hubung. Jika kosong, tautan WhatsApp hanya membawa teks (build juga akan menampilkan peringatan). Pada Vercel, isi variabel yang sama di pengaturan proyek dan deploy ulang karena nilainya dibaca saat build.
+Untuk mengganti nomor WhatsApp tujuan dari bawaan toko, salin `.env.example` ke `.env` dan isi `PUBLIC_WHATSAPP_NUMBER` dengan nomor internasional tanpa `+`, spasi, atau tanda hubung. Pada Vercel, isi variabel yang sama di pengaturan proyek dan deploy ulang karena nilainya dibaca saat build.
 
 ## Backend
 

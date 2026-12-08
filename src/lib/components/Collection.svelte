@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ArrowUpRight, Minus, Plus } from '@lucide/svelte';
-  import { formatRupiah, products, whatsappLink, whatsappOrderLink } from '#lib/storefront.ts';
+  import { SHOPEE_URL, formatRupiah, products, whatsappLink, whatsappOrderLink } from '#lib/storefront.ts';
 
   let { standalone = false }: { standalone?: boolean } = $props();
   const heading = $derived(standalone ? 'h1' : 'h2');
@@ -36,7 +36,10 @@
   <div class="heading">
     <svelte:element this={heading} id="collection-title" class="display-title">Find <em>your scent.</em></svelte:element>
     {#if standalone}
-      <p>Handmade wax sachets in three scents, each finished with dried flowers and leaves.</p>
+      <div class="heading-copy">
+        <p>Handmade wax sachets in three scents, each finished with dried flowers and leaves.</p>
+        <a class="button outline" href={SHOPEE_URL} target="_blank" rel="noopener noreferrer">Shop on Shopee <ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
     {:else}
       <a class="text-link" href="/products">View the collection <ArrowUpRight size={15} aria-hidden="true" /></a>
     {/if}
@@ -106,7 +109,9 @@
 <style>
   .collection { padding-block: var(--section); }
   .heading { display: flex; justify-content: space-between; gap: 1rem 2rem; align-items: end; margin-bottom: clamp(1.35rem, 3vw, 2.3rem); }
-  .heading p { margin: 0 0 .25rem; color: var(--muted); }
+  .heading-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .75rem 1.4rem; }
+  .heading p { margin: 0; max-width: 36ch; color: var(--muted); }
+  .heading-copy .button { flex-shrink: 0; }
   .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2rem); }
   article { border-bottom: 1px solid var(--rule); padding-bottom: 1.15rem; display: flex; flex-direction: column; scroll-margin-top: 2rem; }
   article:target { border-bottom-color: var(--olive); }
@@ -145,7 +150,10 @@
   .clear-button:hover { color: var(--paper); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { article:hover img { transform: scale(1.035); } }
   @media (scripting: none) { .stepper { display: none; } }
-  @media (max-width: 850px) { .heading { align-items: start; flex-direction: column; } }
+  @media (max-width: 850px) {
+    .heading { align-items: start; flex-direction: column; }
+    .heading-copy { justify-content: flex-start; }
+  }
   @media (max-width: 560px) {
     .products { grid-template-columns: 1fr; gap: 1.75rem; }
     img { aspect-ratio: 1.12; }

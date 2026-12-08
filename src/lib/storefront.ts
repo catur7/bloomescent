@@ -6,6 +6,7 @@ export type Product = (typeof products)[number];
 
 export const SITE_URL = 'https://bloomescent.my.id';
 export const BRAND_NAME = 'Bloomé Scent';
+export const SHOPEE_URL = 'https://id.shp.ee/jpACrQWy';
 export const DEFAULT_OG_IMAGE = '/images/hero.webp';
 export const DEFAULT_OG_IMAGE_ALT =
   'Three Bloomé wax sachets decorated with dried flowers and leaves on cream fabric';
@@ -23,8 +24,14 @@ export const socialLinks = [
   { label: 'TikTok', handle: '@house.of.bloomee', href: 'https://www.tiktok.com/@house.of.bloomee' }
 ];
 
+export const footerChannels = [
+  { label: 'Shopee', href: SHOPEE_URL },
+  ...socialLinks.map(({ label, href }) => ({ label, href }))
+];
+
 const currency = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
-const recipient = PUBLIC_WHATSAPP_NUMBER;
+const DEFAULT_WHATSAPP_NUMBER = '62895377373884';
+const recipient = PUBLIC_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER;
 
 export const hasWhatsAppNumber = /^[1-9]\d{7,14}$/.test(recipient);
 
@@ -85,7 +92,7 @@ export function organizationJsonLd() {
       addressLocality: 'Semarang',
       addressCountry: 'ID'
     },
-    sameAs: socialLinks.map((social) => social.href)
+    sameAs: [SHOPEE_URL, ...socialLinks.map((social) => social.href)]
   };
 }
 

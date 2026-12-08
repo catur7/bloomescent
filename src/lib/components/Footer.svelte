@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ArrowUp, ArrowUpRight } from '@lucide/svelte';
-  import { navigation, socialLinks } from '#lib/storefront.ts';
+  import { footerChannels, navigation } from '#lib/storefront.ts';
   import Brand from './Brand.svelte';
 </script>
 
@@ -11,9 +11,9 @@
       <nav aria-label="Footer navigation">
         {#each navigation as item (item.href)}<a href={item.href}>{item.label}</a>{/each}
       </nav>
-      <div class="social" aria-label="Social media">
-        {#each socialLinks as social (social.href)}
-          <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label} <ArrowUpRight size={14} aria-hidden="true" /></a>
+      <div class="social" aria-label="Store and social channels">
+        {#each footerChannels as channel (channel.href)}
+          <a href={channel.href} target="_blank" rel="noopener noreferrer">{channel.label} <ArrowUpRight size={14} aria-hidden="true" /></a>
         {/each}
       </div>
     </div>
